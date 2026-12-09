@@ -1,0 +1,46 @@
+{
+  "Hello, I am Emily. Today you will meet Achieng. She is twenty two and has a small shop in Githurai, here in Nairobi. She sells phone covers and chargers. Her customers are happy, but most of them live near her shop. Achieng wants new people to find her online. There is one problem. She has never written code. Do not worry, many shop owners feel the same. In this lesson, we will help her make a website.": {
+    "audio": "0e6d98cf3744.mp3",
+    "alignment": "0e6d98cf3744.json"
+  },
+  "So how can Achieng make a website without code? She can use vibe coding. It sounds new, but the idea is simple. Achieng opens an AI chat on her phone. She describes her website in her own words, like she is talking to a friend. Then the AI writes the code for her. Achieng does not need to learn code. She only needs to explain what she wants. Think of it like a tailor. You describe the dress, and the tailor sews it.": {
+    "audio": "14a61f946556.mp3",
+    "alignment": "14a61f946556.json"
+  },
+  "Now, what should Achieng tell the AI? The AI cannot guess, so she must give clear details. First, her shop name and what she sells. Next, her prices in Kenyan shillings, like three hundred shillings for a phone cover. Then, where her shop is and her opening hours. Last, her WhatsApp number, so new customers can call or chat with her. Remember, more details make a better page.": {
+    "audio": "5624ea6679fb.mp3",
+    "alignment": "5624ea6679fb.json"
+  },
+  "The AI made Achieng's page. Now she opens it on her phone and looks carefully. Are the prices right? A cover is three hundred shillings, not three thousand. Is her WhatsApp number correct? One wrong number, and new customers cannot reach her. Next, she asks for changes in the same chat. For example, make the text bigger, or change the colour to green. The AI fixes the page. She checks again until it is right.": {
+    "audio": "c6310aedadd6.mp3",
+    "alignment": "c6310aedadd6.json"
+  },
+  "Well done! You helped Achieng make a website for her phone shop in Githurai. You learned to tell the AI clear details, like prices in Kenyan shillings and a WhatsApp number. Then you checked the page and asked for changes until it was right. Now you can do the same for your own shop!": {
+    "audio": "a3bde9f79239.mp3",
+    "alignment": "a3bde9f79239.json"
+  },
+  "Achieng wants a website for her shop. In vibe coding, what does Achieng do?": {
+    "audio": "780896c6c40a.mp3",
+    "alignment": "780896c6c40a.json"
+  },
+  "In vibe coding, Achieng only explains what she wants, like telling a tailor about a dress. The AI chat writes all the code for her.": {
+    "audio": "d724731e37f7.mp3",
+    "alignment": "d724731e37f7.json"
+  },
+  "Achieng wants the AI to make her shop page. Which message should she send?": {
+    "audio": "55cfe0081b0a.mp3",
+    "alignment": "55cfe0081b0a.json"
+  },
+  "The AI cannot guess, so the first message is best. It gives Achieng's shop name, place, products, prices in KES, opening hours and WhatsApp number.": {
+    "audio": "c277557a1e00.mp3",
+    "alignment": "c277557a1e00.json"
+  },
+  "Think about your own shop: what message would you send to an AI chat to make a one-page website for it?": {
+    "audio": "4f5ac0692401.mp3",
+    "alignment": "4f5ac0692401.json"
+  },
+  "Make a one-page website for Wanjiku Shoe Shop in Kawangware, Nairobi. I sell sandals for KES 400 and school shoes for KES 1,200, and I am open Monday to Saturday, 9am to 6pm. Add my WhatsApp number so customers can chat with me.": {
+    "audio": "479224e1d1ed.mp3",
+    "alignment": "479224e1d1ed.json"
+  }
+}

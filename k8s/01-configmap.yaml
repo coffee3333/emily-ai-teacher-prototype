@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: emily-config
+  namespace: emily
+data:
+  PORT: "8080"
+  HOST: "0.0.0.0"
+  KOKORO_URL: "http://emily-voice:8880"
+  KOKORO_VOICE: "af_heart"
+  # The Node server asks the backend whether a request is unlocked (server/accessGuard.mjs).
+  EMILY_BACKEND_URL: "http://emily-backend:8890"

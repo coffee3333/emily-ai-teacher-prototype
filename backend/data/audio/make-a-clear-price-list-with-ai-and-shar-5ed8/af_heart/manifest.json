@@ -1,0 +1,134 @@
+{
+  "Hello, I am Emily. Today we meet Wanjiru. She sells fruit and vegetables at Kibuye Market in Kisumu. Every day, customers send her WhatsApp messages. They all ask the same thing. How much are the tomatoes? How much are the mangoes? Wanjiru answers each message by hand, and it takes a long time. Her prices are in a messy notebook. Today you will help her make one clear price list with an AI assistant, check it, and send it to all her customers at once.": {
+    "audio": "bded04a218aa.mp3",
+    "alignment": "bded04a218aa.json"
+  },
+  "So what makes a price list clear? Think like a customer. First, they want to know whose shop it is. Then they want each item and its price in Kenya shillings. But the unit is very important too. Is the price per kilo, per piece, or per bunch? Without the unit, a customer may think mangoes cost thirty shillings a kilo when they cost thirty shillings a piece. At the end, add a short line that tells people how to reach you.": {
+    "audio": "a2b5685bf50a.mp3",
+    "alignment": "a2b5685bf50a.json"
+  },
+  "Remember, the AI does not know your market. It does not know what Wanjiru sells or how much she charges. If you only say make me a price list, it will guess, and the guesses can be wrong. So you must give it your real information. Write each item, its unit, and its price. Then say what you want. A short list for WhatsApp, in shillings, with the shop name at the top. A good prompt gives your facts and the job.": {
+    "audio": "46ec1a6b0a10.mp3",
+    "alignment": "46ec1a6b0a10.json"
+  },
+  "The first answer from the AI is not always perfect. Maybe the list is too long for WhatsApp. Maybe it put the vegetables first, but Wanjiru wants the fruits first. That is fine. You do not need to start again. Just write a new message in the same chat. For example, make it shorter, or put the fruits first. The AI will change the list. You can ask again and again until it fits your needs.": {
+    "audio": "42f82b20604d.mp3",
+    "alignment": "42f82b20604d.json"
+  },
+  "This is the most important step. The AI can make mistakes, even when it sounds sure. It can change a price, so mangoes become forty shillings instead of thirty. It can add an item Wanjiru does not sell, like pineapples. It can even write dollars instead of shillings. So take your notebook and check the list line by line. Item, unit, price. Only when every line matches is the list ready. You are the boss, not the AI.": {
+    "audio": "eddd02d5f0a2.mp3",
+    "alignment": "eddd02d5f0a2.json"
+  },
+  "Now the list is checked and ready. Press and hold the text in the AI chat, then choose copy. Some apps have a copy button. Open WhatsApp and paste it. You can send it to one customer, to a customer group, or post it as your Status. Remember, a Status disappears after twenty four hours, so post it again when needed. And when your prices change, update the list, check it again, and send the new one.": {
+    "audio": "0ef3313b4aad.mp3",
+    "alignment": "0ef3313b4aad.json"
+  },
+  "Great work! You can now write a prompt with your own items, units and prices. You can ask the AI to improve the list, check every line against your notebook, and share it on WhatsApp. Like Wanjiru, you can save time and keep your customers happy.": {
+    "audio": "06ebb2d8be48.mp3",
+    "alignment": "06ebb2d8be48.json"
+  },
+  "A clear price list has four parts. Name them.": {
+    "audio": "069d70f61cf1.mp3",
+    "alignment": "069d70f61cf1.json"
+  },
+  "Shop name, each item with its price in KSh, the unit, and a contact line.": {
+    "audio": "aba2fd1143c8.mp3",
+    "alignment": "aba2fd1143c8.json"
+  },
+  "\"Mangoes KSh 30\" is not clear. What is missing?": {
+    "audio": "7fdd5647fc2d.mp3",
+    "alignment": "7fdd5647fc2d.json"
+  },
+  "The unit is missing, for example per piece or per kilo.": {
+    "audio": "a4f4dc763015.mp3",
+    "alignment": "a4f4dc763015.json"
+  },
+  "What does the AI do if you do not give it your prices?": {
+    "audio": "caa82c6ba96e.mp3",
+    "alignment": "caa82c6ba96e.json"
+  },
+  "It guesses, and guesses can be wrong.": {
+    "audio": "18880608c204.mp3",
+    "alignment": "18880608c204.json"
+  },
+  "Your prompt needs two things. What are they?": {
+    "audio": "deb7cee0b574.mp3",
+    "alignment": "deb7cee0b574.json"
+  },
+  "Your facts (items, units, prices) and the job you want done.": {
+    "audio": "22dcc345124f.mp3",
+    "alignment": "22dcc345124f.json"
+  },
+  "The first AI answer is not good. What do you do?": {
+    "audio": "91fe8582b29f.mp3",
+    "alignment": "91fe8582b29f.json"
+  },
+  "Write a new message in the same chat, like \"Make it shorter\".": {
+    "audio": "40af20a5e5f7.mp3",
+    "alignment": "40af20a5e5f7.json"
+  },
+  "What do you check the AI's price list against?": {
+    "audio": "9ac83e93b383.mp3",
+    "alignment": "9ac83e93b383.json"
+  },
+  "Your notebook, line by line.": {
+    "audio": "2d890a9cfbd3.mp3",
+    "alignment": "2d890a9cfbd3.json"
+  },
+  "The AI list shows prices in dollars. Which currency should it use?": {
+    "audio": "ea49ab06f861.mp3",
+    "alignment": "ea49ab06f861.json"
+  },
+  "It should use Kenya shillings (KSh).": {
+    "audio": "56be000bb9b5.mp3",
+    "alignment": "56be000bb9b5.json"
+  },
+  "When are you allowed to send a price list?": {
+    "audio": "37e1ff8b5161.mp3",
+    "alignment": "37e1ff8b5161.json"
+  },
+  "Only after you have checked every price yourself.": {
+    "audio": "cc51e3d5a711.mp3",
+    "alignment": "cc51e3d5a711.json"
+  },
+  "Your prices change. What three things do you do with your list?": {
+    "audio": "cb13048b3cf6.mp3",
+    "alignment": "cb13048b3cf6.json"
+  },
+  "Update the list, check it again, and send the new one.": {
+    "audio": "a256c50ef1da.mp3",
+    "alignment": "a256c50ef1da.json"
+  },
+  "How long does a WhatsApp Status stay before it disappears?": {
+    "audio": "2bde0473971e.mp3",
+    "alignment": "2bde0473971e.json"
+  },
+  "A Status disappears after 24 hours.": {
+    "audio": "a47f75a42762.mp3",
+    "alignment": "a47f75a42762.json"
+  },
+  "Wanjiru types only: \"Make me a price list.\" Explain in your own words why this prompt is not enough, and what she should add.": {
+    "audio": "92560dc6b58c.mp3",
+    "alignment": "92560dc6b58c.json"
+  },
+  "What should Wanjiru do? Choose one option and explain why.": {
+    "audio": "2398eea8143d.mp3",
+    "alignment": "2398eea8143d.json"
+  },
+  "Complete the prompt so the AI has all the facts it needs. Use the notebook in the case.": {
+    "audio": "b9690d0ec69c.mp3",
+    "alignment": "b9690d0ec69c.json"
+  },
+  "Find the one wrong action in this story. Say why it is wrong and what Wanjiru should do instead.": {
+    "audio": "d760eed7e820.mp3",
+    "alignment": "d760eed7e820.json"
+  },
+  "Well done! Now let us see what you remember. Answer these four questions about Wanjiru's price list.": {
+    "audio": "757182d0b2bb.mp3",
+    "alignment": "757182d0b2bb.json"
+  },
+  "This is your final exam. Answer on your own, with no hints from me. You can do it!": {
+    "audio": "d47aabe0de16.mp3",
+    "alignment": "d47aabe0de16.json"
+  }
+}

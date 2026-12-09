@@ -1,0 +1,384 @@
+@import "tailwindcss";
+/* Plattform-Schriften (Design v3, Brief 16.6 — Referenz referenz-v3-liquid-glass):
+   ZWEI Stimmen + eine Zahlenschrift.
+   - Archivo (variable 400-800, Fontsource, OFL): ALLE Ueberschriften, Labels,
+     Eyebrows, Wortmarke — embedded, damit die Struktur ueberall gleich aussieht.
+   - Fliesstext: Helvetica-Systemstack (bewusst NICHT embedded — Windows liest
+     Arial, Android Roboto; alles derselbe neutrale Grotesk-Ton).
+   - Zahlen: Monospace-Stack (auf Macs echtes SF Mono, sonst JetBrains Mono
+     embedded) — eine Messung soll gemessen aussehen (tabular-nums).
+   Muss vor @plugin stehen, damit alle @import-Regeln vorn bleiben. */
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Tailwind v4 laedt Plugins ueber @plugin (keine tailwind.config.js hier).
+   Ohne diese Zeile sind alle `prose`-Klassen wirkungslos: Preflight setzt
+   h1-h6 auf font-size:inherit, dadurch sahen Kurs-Lektionen im Player wie
+   ein einziger Fliesstext aus und Markdown-Tabellen liefen zusammen
+   (Befund 2026-07-28). Betrifft Player, Builder-Vorschau und Venture-Ansichten. */
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* Design v2 (Brief 16.1) — Tokens der 20-Missions-Referenz.
+     Flaechen-Design: Trennung durch Flaechenwechsel (Weiss/Sand/Gruen/Gold),
+     nie durch Rahmen, Radius oder Schatten. Kein Dark Mode (Nils 2026-08-15). */
+  --color-brand-gold: #FFD700;
+  --color-brand-green: #004438;
+  --color-deep-green: #00312A;  /* le-design: dunkle Karten, Lab-Kacheln */
+  --color-on-gold: #131816;    /* Text auf Goldflaechen */
+  --color-ink: #131816;
+  --color-ink-2: #454E4B;      /* Sekundaertext */
+  --color-ink-3: #5F6864;      /* Tertiaertext/Meta (v3: einen Hauch dunkler, Kontrast) */
+  --color-field-sand: #EDE7DC; /* Grundflaeche (body) und Wechselflaeche */
+  --color-paper: #EDE7DC;      /* Alias — Bestandsseiten nutzen paper noch */
+  --color-good: #0A7A42;       /* v3: #0A7C43 mass 4.48:1 auf Sand — knapp drunter */
+  --color-warn: #896701;
+  --color-bad: #C9341D;
+  /* Statusfarben Lernen (15.2/15.4) */
+  --color-progress: #FFD700;   /* Fortschritt/XP/aktiv = Gold */
+  --color-success: #004438;    /* abgeschlossen/Erfolg = Dunkelgrün */
+  /* Bereichsfarben (CLAUDE.md). Sie standen bisher nur als Hex-Literale in
+     der Seitenleiste und als rohe Tailwind-Farben (teal-600, blue-600 …) in
+     einzelnen Ansichten. Als Token sind sie einmal definiert und ueberall
+     gleich — Folienakzente, Abschnittsmarken, Statuspunkte. */
+  --color-area-center: #1D9E75;    /* Zentren */
+  --color-area-finance: #D85A30;   /* Finanzen */
+  --color-area-outreach: #378ADD;  /* Aussen */
+  --color-area-program: #BA7517;   /* Programm */
+  --color-area-internal: #6A736F;  /* Intern */
+  /* Lesbare Schrift auf Gruen (le-design tokens.md, 2026-10-02). Text bekommt
+     nie Deckkraft (text-white/75 etc.), sondern diese vollen Farben: Sekundaer
+     auf Brandgruen und Tertiaer auf Tiefgruen. */
+  --color-on-green-2: #CFE0DB;
+  --color-on-deep-3: #A9C2BB;
+  /* Fonts (v3): Display = Archivo, Fliesstext = Helvetica-Systemstack,
+     Zahlen = Monospace. font-figures existiert damit auch als Utility. */
+  --font-display: "Archivo Variable", "Archivo", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, "Archivo Variable", sans-serif;
+  --font-figures: ui-monospace, SFMono-Regular, "SF Mono", Menlo, "JetBrains Mono Variable", Consolas, monospace;
+}
+
+:root {
+  /* Liquid Glass (v3): Glas entsteht aus dem Feld darunter — Weiss .62 auf
+     hellen Flaechen; auf Gruen hellt eine duennere Schicht auf, auf Hell
+     dunkelt sie ab. Radius bleibt 0, Trennung weiterhin nur durch Flaeche. */
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-on-green: rgba(255, 255, 255, 0.14);
+  --glass-on-light: rgba(0, 0, 0, 0.06);
+  --glass-gold: rgba(255, 215, 0, 0.46);
+  /* Apple-artige Lese-Rampe der Referenz — nur vier Groessen. */
+  --t-13: 0.8125rem;
+  --t-15: 0.9375rem;
+  --t-17: 1.0625rem;
+  --t-20: 1.25rem;
+}
+
+/* Glas-Utilities (v3). .le-glass = kondensiertes Pane (Header, Sidebar,
+   Bot-Knopf); .le-glass-green/.le-glass-dim = Sekundaer-Glas auf Gruen/Hell.
+   Fallback ohne backdrop-filter: deckende Flaeche statt Glas. */
+.le-glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+}
+/* Schwebende Schiene des Management-Portals (le-design, Main.dc.html): helles
+   Glas mit Innenlicht oben und weichem Schatten. Radius setzt der Aufrufer
+   (22; die Eintraege darin 12, konzentrisch bei 12 px Innenabstand). */
+.le-rail {
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 40px rgba(0, 40, 32, 0.18);
+}
+/* Schwebende Kapsel ueber dem gruenen Band (le-design, StudentDashboard.dc.html):
+   dunkles Glas mit Innenlicht, kein Schatten (auf Gruen wirkt er schmutzig).
+   Sobald gescrollt, wechselt der Aufrufer auf .le-rail (helles Glas ueber Sand). */
+.le-float-dark {
+  background: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset;
+}
+/* Aufklappende Fenster (Bot, Benachrichtigungen, Auswahllisten) tragen
+   Lesetext ueber wechselndem Grund — mal Sand, mal Gruen, mal eine weisse
+   Kachel. Mit den 62 % der Header-Panes war das zu durchsichtig zum Lesen.
+   Sie behalten Unschaerfe und Saettigung, bekommen aber deutlich mehr Weiss. */
+.le-glass-panel {
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+}
+.le-glass-green {
+  background: var(--glass-on-green);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+}
+.le-glass-dim {
+  background: var(--glass-on-light);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+}
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .le-glass { background: #ffffff; }
+  .le-rail { background: #ffffff; }
+  .le-float-dark { background: rgba(255, 255, 255, 0.24); }
+  .le-glass-panel { background: #ffffff; }
+  .le-glass-green { background: rgba(255, 255, 255, 0.24); }
+  .le-glass-dim { background: rgba(0, 0, 0, 0.08); }
+}
+
+/* Zahlenschrift-Utility: Messwerte/grosse Zahlen (Stats, XP, KPIs). */
+.le-figures {
+  font-family: var(--font-figures);
+  font-variant-numeric: tabular-nums;
+}
+
+/* XP-Tank (v3): die rechte Header-Pane fuellt sich von unten mit getoentem
+   Gold-Glas, Hoehe = Fortschritt; die Oberflaeche schwappt (zwei Ellipsen).
+   Traeger braucht overflow-hidden + position:relative + isolation:isolate. */
+.le-tank {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  bottom: 0;
+  height: 0;
+  pointer-events: none;
+  background: var(--glass-gold);
+  -webkit-backdrop-filter: saturate(210%) brightness(1.05);
+  backdrop-filter: saturate(210%) brightness(1.05);
+  transition: height 0.8s cubic-bezier(0.3, 0.75, 0.3, 1);
+}
+.le-tank::before,
+.le-tank::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -3px;
+  height: 6px;
+  background: inherit;
+  border-radius: 50%;
+  animation: le-slosh 4.2s ease-in-out infinite;
+}
+.le-tank::after {
+  animation-duration: 6.3s;
+  animation-delay: -1.6s;
+  opacity: 0.7;
+}
+@keyframes le-slosh {
+  0%, 100% { transform: translateX(-6%) rotate(-1deg); }
+  50% { transform: translateX(6%) rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .le-tank { transition: none; }
+  .le-tank::before,
+  .le-tank::after { animation: none; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Zentrierte Flaechen (max-w-* mit mx-auto) duerfen nicht springen, wenn eine
+   Seite scrollt und die naechste nicht — sonst wandern Logo und Wortmarke beim
+   Wechsel Portal <-> Kurs um die halbe Leistenbreite zur Seite.
+   Ursache war NICHT die Zentrierung, sondern die eigene Scrollleisten-Optik
+   weiter unten: sobald ein ::-webkit-scrollbar gestylt wird, ersetzt Chromium
+   die ueberlagernde Leiste durch eine, die Platz wegnimmt. Deshalb bleibt der
+   Dokument-Scroller ungestylt (macOS/iOS: ueberlagernd, nimmt nichts weg), und
+   fuer Systeme mit echten Leisten (Windows/Linux) reserviert scrollbar-gutter
+   den Platz dauerhaft. Ein erzwungenes `overflow-y: scroll` braucht es nicht. */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* v3: Ueberschriften sprechen IMMER mit der Display-Stimme (Archivo) —
+   der Unterschied Ueberschrift/Content ist eine Familien-, keine reine
+   Gewichtsfrage mehr. Negative Laufweite gehoert zur Display-Groesse. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  text-align: left;
+}
+
+/* Lektions-Lesetext (Player + Builder-Vorschau).
+   Breite Markdown-Tabellen sollen im eigenen Container scrollen statt die
+   Seite zu sprengen — Studierende sitzen oft an schmalen Bildschirmen. */
+.le-prose :where(table) {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.le-prose :where(blockquote) {
+  font-style: normal;
+}
+/* Inline-Code: das Typografie-Plugin setzt sichtbare Backticks davor und
+   dahinter (`main()`). In einem Programmierkurs steht das in jedem zweiten
+   Satz und liest sich wie ein Tippfehler; stattdessen eine leichte Flaeche
+   (2026-10-14). Code-Bloecke (pre code) sind nicht betroffen. */
+.le-prose :where(code):not(:where(pre code))::before,
+.le-prose :where(code):not(:where(pre code))::after {
+  content: none;
+}
+.le-prose :where(code):not(:where(pre code)) {
+  background: rgb(19 24 22 / 0.07);
+  padding: 0.1em 0.3em;
+  font-weight: 600;
+}
+.le-prose :where(pre) {
+  overflow-x: auto;
+  background: #10201c;   /* wie der Code-Editor der Code-Aufgaben */
+  border-radius: 0;
+}
+
+/* Scrollbar Styling */
+/* Nur INNERE Scrollflaechen bekommen die schmale Leiste. Der Dokument-Scroller
+   (html/body) ist bewusst ausgenommen — siehe die Begruendung oben bei
+   scrollbar-gutter. */
+:not(html):not(body)::-webkit-scrollbar { width: 6px; height: 6px; }
+:not(html):not(body)::-webkit-scrollbar-track { background: #f1f5f9; }
+:not(html):not(body)::-webkit-scrollbar-thumb { background: #cbd5e1; }
+:not(html):not(body)::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Karten-Animation für Inbox */
+@keyframes slideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes slideOutLeft {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-100%); opacity: 0; }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.slide-out-right { animation: slideOutRight 0.3s ease-in forwards; }
+.slide-out-left { animation: slideOutLeft 0.3s ease-in forwards; }
+.pop-in { animation: popIn 0.25s ease-out; }
+
+/* Player: Abschluss-Moment einer Lektion — Badge poppt auf und blendet
+   von selbst wieder aus (forwards haelt opacity:0, kein zweiter Timer noetig). */
+@keyframes leCelebrate {
+  0% { transform: scale(0.6); opacity: 0; }
+  15% { transform: scale(1.06); opacity: 1; }
+  25% { transform: scale(1); }
+  75% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.98) translateY(-10px); }
+}
+.le-celebrate { animation: leCelebrate 1.2s ease-out forwards; }
+
+/* Player: Badge-Karte am Ende einer Mission/eines Kurses (Brief 16.6, Referenz
+   .badge .ring) — poppt einmalig auf und BLEIBT sichtbar (kein Ausblenden wie
+   le-celebrate, das ist ein separater Toast). */
+@keyframes leBadgePop {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.le-badge-pop { animation: leBadgePop 0.45s cubic-bezier(0.2, 1.3, 0.4, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .le-badge-pop { animation: none; }
+}
+
+/* Mobil (2026-08-09): iOS Safari zoomt beim Fokussieren von Eingabefeldern
+   automatisch hinein, wenn deren Schriftgröße unter 16px liegt — auf der
+   Plattform sind Inputs/Textareas fast überall text-sm (14px). Das Zoomen
+   verschiebt das Layout und muss manuell rückgängig gemacht werden; deshalb
+   erzwingen wir auf kleinen Screens 16px. !important ist nötig, weil die
+   Tailwind-Klassen (.text-sm) sonst die Elementregel überstimmen. Desktop
+   bleibt unverändert. */
+@media (max-width: 640px) {
+  input:not([type='checkbox']):not([type='radio']),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* ── Arabisch (2026-09-29) ──────────────────────────────────────────────────
+   Archivo/Helvetica haben keine arabischen Glyphen; ohne eigene Liste waehlt
+   der Browser je Zeichen irgendeinen Ersatz. Die Liste greift auf Schriften,
+   die auf Android (Noto), Windows (Segoe UI, Tahoma) und iOS (Geeza Pro) schon
+   installiert sind, damit kein Font nachgeladen werden muss.
+   Buchstabenabstand ist im Arabischen falsch: die Buchstaben sind verbunden,
+   jedes `tracking-*` reisst die Verbindungen auf. Deshalb hart aus. */
+:root:lang(ar) {
+  --font-display: "Noto Sans Arabic", "Noto Naskh Arabic", "Segoe UI", Tahoma, "Geeza Pro", "Archivo Variable", sans-serif;
+  --font-sans: "Noto Sans Arabic", "Noto Naskh Arabic", "Segoe UI", Tahoma, "Geeza Pro", Arial, sans-serif;
+}
+:lang(ar) body,
+:lang(ar) body * {
+  letter-spacing: normal !important;
+}
+
+/* Prof. Emmanuel (2026-09-29): Leinwand bzw. Ruhefoto fuellt die Buehne,
+   erst sichtbar, wenn der Renderer bereit ist (kein schwarzer Blitz). */
+.le-prof-stage > .prof-gl,
+.le-prof-stage > .prof-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; }
+.le-prof-stage.ready > .prof-gl,
+.le-prof-stage.ready > .prof-still { opacity: 1; }
+
+/* Karten-Slider (2026-09-30): die aktive Karte gleitet kurz von der Seite herein.
+   --slide-from setzt der Player je Richtung UND Schreibrichtung (RTL gespiegelt).
+   Bei reduzierter Bewegung gibt es keinen Versatz, nur ein kurzes Einblenden. */
+@keyframes leCardSlide {
+  from { opacity: 0; transform: translateX(var(--slide-from, 24px)); }
+  to { opacity: 1; transform: none; }
+}
+.le-card-slide { animation: leCardSlide 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes leCardFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .le-card-slide { animation: leCardFade 0.12s linear; }
+}
+
+/* Sprechen mit Prof. Emmanuel (2026-09-30): ruhiger Pegel, solange das Mikrofon offen ist und
+   kein echter Pegel vorliegt (Browser-Erkennung liefert keinen). Bei reduzierter Bewegung
+   stehen die Balken still. */
+@keyframes leTalkPulse { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+.le-talk-pulse { transform-origin: center; animation: leTalkPulse 0.9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .le-talk-pulse { animation: none; }
+}
+
+/* Prof. Emmanuel ein- und ausblenden (2026-10-12): Seitenleiste gleitet von der Seite herein bzw.
+   hinaus, Vollbild blendet mit leichtem Zoom auf und zu, das eingeklappte Gesicht springt kurz auf.
+   --le-dir dreht die Richtung bei RTL. Bei reduzierter Bewegung keine Animation. */
+:root { --le-dir: 1; }
+[dir="rtl"] { --le-dir: -1; }
+@keyframes le-prof-in { from { opacity: 0; transform: translateX(calc(var(--le-dir) * -28px)); } to { opacity: 1; transform: none; } }
+@keyframes le-prof-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(calc(var(--le-dir) * -28px)); } }
+@keyframes le-prof-full-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes le-prof-full-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.96); } }
+@keyframes le-prof-pop { 0% { opacity: 0; transform: scale(0.5); } 70% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
+.le-prof-in { animation: le-prof-in 320ms cubic-bezier(0.22, 0.7, 0.3, 1) both; }
+.le-prof-out { animation: le-prof-out 260ms cubic-bezier(0.4, 0, 1, 1) both; }
+.le-prof-full-in { animation: le-prof-full-in 300ms cubic-bezier(0.22, 0.7, 0.3, 1) both; }
+.le-prof-full-out { animation: le-prof-full-out 220ms cubic-bezier(0.4, 0, 1, 1) both; }
+.le-prof-pop { animation: le-prof-pop 360ms cubic-bezier(0.22, 0.7, 0.3, 1) both; }
+.le-prof-grid { transition: grid-template-columns 300ms cubic-bezier(0.22, 0.7, 0.3, 1), column-gap 300ms cubic-bezier(0.22, 0.7, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .le-prof-in, .le-prof-out, .le-prof-full-in, .le-prof-full-out, .le-prof-pop { animation: none; }
+  .le-prof-grid { transition: none; }
+}
+
+/* PROTOTYPE (Team 2): slide cards appear while Emily speaks (LessonExtras.tsx SlideBoard). */
+.le-slide { animation: le-slide-in .45s ease both; }
+@keyframes le-slide-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .le-slide { animation: none; } }

@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: emily-ingress
+  namespace: emily
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: traefik
+  tls:
+  - hosts:
+    - emily.atai.site
+    secretName: emily-tls-secret
+  rules:
+  - host: emily.atai.site
+    http:
+      paths:
+      # The Python backend (lessons, builder, voice, access code). Same origin as the page,
+      # so the access cookie works and no CORS is needed.
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: emily-backend
+            port:
+              number: 8890
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: emily-web
+            port:
+              number: 80

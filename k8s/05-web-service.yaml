@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: emily-web
+  namespace: emily
+spec:
+  type: ClusterIP
+  selector:
+    app: emily-web
+  ports:
+  - port: 80
+    targetPort: 8080
+    name: http

@@ -1,0 +1,31 @@
+services:
+  emily-voice:
+    build:
+      context: .
+      dockerfile: Dockerfile.voice
+    ports:
+      - "8880:8880"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8880/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  emily-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      emily-voice:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      KOKORO_URL: "http://emily-voice:8880"
+      KOKORO_VOICE: "af_heart"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      ANTHROPIC_MODEL_OVERRIDE: "${ANTHROPIC_MODEL_OVERRIDE:-}"
+      ELEVENLABS_API_KEY: "${ELEVENLABS_API_KEY:-}"
+      ELEVENLABS_VOICE_ID: "${ELEVENLABS_VOICE_ID:-}"
+    ports:
+      - "8080:8080"

@@ -1,0 +1,174 @@
+{
+  "Hello, I am Emily. Meet Amina. She sells mandazi and chapati at a stall in Kakamega. Her customers keep asking the same questions: do you deliver, what do you cost, when are you open? A website would answer them, but she has no money for a web developer. Today you learn vibe coding. You describe what you want in plain words, and an AI assistant writes the code for you.": {
+    "audio": "13c8bf3ba298.mp3",
+    "alignment": "13c8bf3ba298.json"
+  },
+  "Vibe coding is a loop of four steps. First, describe what you want. Second, generate: the AI writes the code. Third, look: open the result and check it. Fourth, improve: tell the AI what to change. Then you go round again. Think of it like this: you are the director, and the AI is the builder. You do not need to know code to start. But you are responsible for checking what the AI made.": {
+    "audio": "73c574e4e9f3.mp3",
+    "alignment": "73c574e4e9f3.json"
+  },
+  "The message you give the AI is called a prompt. A vague prompt gets a vague result. Make me a website for my food: that is too vague. The AI has to guess everything. A good prompt has four parts. One, what: what should the AI make? Two, for whom: who will use it? Three, content: what must be on the page, like the prices and how to order. Four, look: the colours, and that it is easy to read on a phone.": {
+    "audio": "6bf8e68ac7f8.mp3",
+    "alignment": "6bf8e68ac7f8.json"
+  },
+  "Here is Amina's prompt. She says what: a one-page website for her stall. For whom: customers on their phones. The content: her prices, her opening hours, and a big button to order on WhatsApp. And the look: warm orange and white, with big text. The AI answers with code, and she opens it in her browser. It looks good. But she finds two mistakes. The chapati price says fifty shillings instead of thirty, and the WhatsApp button is missing. The AI can be wrong, and it sounds sure even when it is wrong.": {
+    "audio": "7dd346f02f1a.mp3",
+    "alignment": "7dd346f02f1a.json"
+  },
+  "Now Amina improves the page. Two rules help. First, one change at a time, and check it after every change. Second, be specific: say what is wrong, and what you want instead. Fix the mistakes is too vague. Better: the chapati price is wrong, change it from fifty to thirty shillings. And then: add a big green button under the prices that says order on WhatsApp. And one more tip: when a version works, keep a copy before you change more.": {
+    "audio": "5c62185ca990.mp3",
+    "alignment": "5c62185ca990.json"
+  },
+  "Before Amina sends the link to her customers, she checks four things. Facts: are all the prices, the hours and the phone number right? Phone: does the page look good on a phone? The button: does it really open a WhatsApp chat? And privacy: is there nothing on the page that should stay private, like her home address or her ID number? Remember, the AI does not know Amina's business. Only she can check the facts.": {
+    "audio": "152aaa9b2a98.mp3",
+    "alignment": "152aaa9b2a98.json"
+  },
+  "Well done! You know the vibe coding loop: describe, generate, look and improve. You can write a prompt with four parts: what, for whom, content and look. You improve a result with clear, specific messages. And you check the facts before you share. In the next lesson, you will build your own page.": {
+    "audio": "c3c82bc6ca44.mp3",
+    "alignment": "c3c82bc6ca44.json"
+  },
+  "What is vibe coding, in one sentence?": {
+    "audio": "07f13aeef5aa.mp3",
+    "alignment": "07f13aeef5aa.json"
+  },
+  "You describe what you want in plain words, and an AI writes the code for you.": {
+    "audio": "7efe52ee6313.mp3",
+    "alignment": "7efe52ee6313.json"
+  },
+  "What are the four steps of the vibe coding loop?": {
+    "audio": "8fa0c2dfee8e.mp3",
+    "alignment": "8fa0c2dfee8e.json"
+  },
+  "Describe, generate, look, improve. Then you go round again.": {
+    "audio": "9ad79b4d7da4.mp3",
+    "alignment": "9ad79b4d7da4.json"
+  },
+  "Who is responsible for checking what the AI made?": {
+    "audio": "ae62d373a809.mp3",
+    "alignment": "ae62d373a809.json"
+  },
+  "You are. You are the director, the AI is the builder.": {
+    "audio": "220430e8b1bd.mp3",
+    "alignment": "220430e8b1bd.json"
+  },
+  "What are the four parts of a good prompt?": {
+    "audio": "f03f387067b7.mp3",
+    "alignment": "f03f387067b7.json"
+  },
+  "What, for whom, content, and look.": {
+    "audio": "deb37db163cb.mp3",
+    "alignment": "deb37db163cb.json"
+  },
+  "Why is \"Make me a website for my food\" a weak prompt?": {
+    "audio": "4650af88f2ec.mp3",
+    "alignment": "4650af88f2ec.json"
+  },
+  "It is too vague. The AI has to guess who it is for, what is on it and how it looks.": {
+    "audio": "69b5828b31f1.mp3",
+    "alignment": "69b5828b31f1.json"
+  },
+  "Amina's first page looked good. Why did she still check it?": {
+    "audio": "79c0b74e1bb5.mp3",
+    "alignment": "79c0b74e1bb5.json"
+  },
+  "Because the AI can be wrong: the chapati price was wrong and the WhatsApp button was missing.": {
+    "audio": "d227e1ac6a8b.mp3",
+    "alignment": "d227e1ac6a8b.json"
+  },
+  "What makes a good follow-up message to the AI?": {
+    "audio": "714d70d97b44.mp3",
+    "alignment": "714d70d97b44.json"
+  },
+  "One change at a time, and specific: say what is wrong and what you want instead.": {
+    "audio": "8b0ede04a4ec.mp3",
+    "alignment": "8b0ede04a4ec.json"
+  },
+  "Name two things to check before you share your page.": {
+    "audio": "5762f5dba553.mp3",
+    "alignment": "5762f5dba553.json"
+  },
+  "Any two of: the facts, how it looks on a phone, that the button works, and that nothing private is on it.": {
+    "audio": "19a88a0f24aa.mp3",
+    "alignment": "19a88a0f24aa.json"
+  },
+  "Joseph repairs phones in Thika. His prompt is missing two of the four parts. Complete it.": {
+    "audio": "9be42d70fef4.mp3",
+    "alignment": "9be42d70fef4.json"
+  },
+  "Amina's page shows the wrong opening hours. Her follow-up message is weak. Write a better one.": {
+    "audio": "e2ae45b41807.mp3",
+    "alignment": "e2ae45b41807.json"
+  },
+  "Why must you check a page the AI made before you share it? Answer in one or two sentences.": {
+    "audio": "75cdc430ea54.mp3",
+    "alignment": "75cdc430ea54.json"
+  },
+  "Now the final check. This time you work on your own, without hints. Read the case carefully, write your answer, and then compare it with the checklist honestly.": {
+    "audio": "98a0c9f20eaf.mp3",
+    "alignment": "98a0c9f20eaf.json"
+  },
+  "Hi, I am Emily! Meet Amina. She sells fresh mandazi and chapati at her stall in Kakamega. Customers keep asking the same questions: do you deliver, what do you cost, and when are you open? A simple web page would answer all of that, even without hiring a developer. Today you learn vibe coding: you describe what you want in plain words, and an AI assistant builds the page for you.": {
+    "audio": "95be869afcf1.mp3",
+    "alignment": "95be869afcf1.json"
+  },
+  "Vibe coding works in four simple steps: describe, generate, look, and improve, and then you go round again. Think of yourself as the director, while the AI acts as your builder. You do not need to know code to start, because your job is to guide and check the result.": {
+    "audio": "f34c533a203e.mp3",
+    "alignment": "f34c533a203e.json"
+  },
+  "The instruction you give the AI is called a prompt. If you just say make me a website for my food, that is too vague and the AI has to guess everything. Instead, include four clear parts: first, what you want built; second, for whom it is made; third, the content like prices and how to order; and fourth, how it should look on a phone.": {
+    "audio": "ba5a955d492d.mp3",
+    "alignment": "ba5a955d492d.json"
+  },
+  "Look at Amina's prompt. She describes a one-page website for her stall, made for customers on their phones, with her prices, opening hours, and a WhatsApp order button in warm orange and white. The AI writes the code and she opens it in her browser. It looks great at first, until she checks: the chapati price says fifty shillings instead of thirty, and the WhatsApp button is missing. Always remember, the AI can sound sure even when it gets facts wrong.": {
+    "audio": "8b2ed2e8c014.mp3",
+    "alignment": "8b2ed2e8c014.json"
+  },
+  "To improve the page, follow two simple habits. Make one change at a time, and check the result right away. Always be specific about what is wrong and what you want instead. Just saying fix the mistakes is too vague — instead, say the chapati price is wrong, change it from fifty to thirty shillings, then add the WhatsApp order button. And whenever a version works, keep a copy before you change anything else.": {
+    "audio": "ee0033345b4b.mp3",
+    "alignment": "ee0033345b4b.json"
+  },
+  "Before Amina shares the link with customers, she runs one final check. First, facts: are all prices, hours, and phone numbers right? Second, phone: does the page read easily on a small screen? Third, the button: does WhatsApp really open a chat? And fourth, privacy: is anything sensitive like a home address or ID number hidden? Only she knows her real business, so she is always the final check.": {
+    "audio": "85efbac02db2.mp3",
+    "alignment": "85efbac02db2.json"
+  },
+  "What is the right order of the vibe coding loop?": {
+    "audio": "1ba39178f5ba.mp3",
+    "alignment": "1ba39178f5ba.json"
+  },
+  "Describe what you want, let the AI generate code, look at the result, and improve it step by step.": {
+    "audio": "e51e4ec7054b.mp3",
+    "alignment": "e51e4ec7054b.json"
+  },
+  "True or false: in vibe coding, the AI is responsible for checking your website facts.": {
+    "audio": "0c2ba161a13a.mp3",
+    "alignment": "0c2ba161a13a.json"
+  },
+  "You are the director and you check what the AI builds. The AI is only the builder.": {
+    "audio": "2c924b199c02.mp3",
+    "alignment": "2c924b199c02.json"
+  },
+  "It is too vague. Without what, for whom, content and look, the AI has to guess everything.": {
+    "audio": "5742b349a8ea.mp3",
+    "alignment": "5742b349a8ea.json"
+  },
+  "Amina's first web page looked clean and colourful. Should she share it right away without checking?": {
+    "audio": "e46e0794c0a6.mp3",
+    "alignment": "e46e0794c0a6.json"
+  },
+  "No. Her first page looked good, yet the chapati price was wrong and the WhatsApp button was missing.": {
+    "audio": "fa20129a526a.mp3",
+    "alignment": "fa20129a526a.json"
+  },
+  "Vibe coding works in four clear steps. First, describe what you want in plain words. Next, generate: the AI writes the code for you. Then, look: open the result in your browser and inspect it. Finally, improve it by telling the AI what to change, and go round again. Think of it this way: you are the director, the AI is the builder, so you guide and check every result.": {
+    "audio": "9e0f393de89c.mp3",
+    "alignment": "9e0f393de89c.json"
+  },
+  "Now it is your turn! Answer these four quick questions to check what you have learned.": {
+    "audio": "8067d54dc9ea.mp3",
+    "alignment": "8067d54dc9ea.json"
+  },
+  "Now the final exam. It has four questions: you choose answers, and you write your own. Work on your own, without hints. When you send it, I read every answer and tell you how you did.": {
+    "audio": "34b08f6a07da.mp3",
+    "alignment": "34b08f6a07da.json"
+  }
+}

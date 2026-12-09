@@ -1,0 +1,78 @@
+{
+  "Hello, I am Emily. Today you will meet Wanjiku. She has a stall at Marikiti Market in Nairobi, and she sells tomatoes and onions. Her customers pay in two ways. Some send money with M-Pesa, and some give her cash. In the evening she is tired, and she cannot remember her total for the day. Maybe this happens to you too. In this lesson, we will help Wanjiku keep all her sales in one place, on her phone.": {
+    "audio": "bd3b8dce0657.mp3",
+    "alignment": "bd3b8dce0657.json"
+  },
+  "Do you remember your school exercise book with small squares? A spreadsheet is like that, but it lives on your phone. Lines that go across are called rows. Lines that go down are called columns. Where a row and a column meet, you find one small box. This box is called a cell, and you write one thing in it. And here is the smart part. The phone can add your numbers for you, so Wanjiku does not need to count in her head.": {
+    "audio": "7d338ca96d62.mp3",
+    "alignment": "7d338ca96d62.json"
+  },
+  "Now let us help Wanjiku start. She opens the Google Sheets app on her phone. She taps the plus button at the bottom, and then she taps New spreadsheet. Now she sees an empty table. In the first row, she writes a heading for each column. Date, Item, Amount in shillings, and Paid by. These headings are like labels on boxes at her stall. Later, every sale will go under them, so she always knows where to write.": {
+    "audio": "8f453c96d8c7.mp3",
+    "alignment": "8f453c96d8c7.json"
+  },
+  "Now Wanjiku sells two kilos of tomatoes for two hundred shillings. The customer pays with M-Pesa. She taps the cell in row two, under Date, and types the date. She taps the tick to save. Then she fills the row: the item, the number two hundred, and M-Pesa. One sale goes in one row. The next sale goes in row three. Here is a smart trick. Her M-Pesa message shows the amount, so she can check that the number in her sheet is the same.": {
+    "audio": "c8d2dd735e4d.mp3",
+    "alignment": "c8d2dd735e4d.json"
+  },
+  "Well done! You helped Wanjiku keep all her sales in one place. You learned about rows, columns and cells, you made headings, and you wrote one sale in each row. Now the phone can add your numbers, and you can check M-Pesa sales with the SMS. You are ready to record the sales at your own stall!": {
+    "audio": "b95b774ff31e.mp3",
+    "alignment": "b95b774ff31e.json"
+  },
+  "Where do you write your sales now?": {
+    "audio": "a24b08fd20cf.mp3",
+    "alignment": "a24b08fd20cf.json"
+  },
+  "I write some sales in a notebook, but I keep most of them in my memory. For M-Pesa, I look at the SMS messages on my phone. In the evening it is hard to find my total, because my sales are not in one place.": {
+    "audio": "0c60cda608cc.mp3",
+    "alignment": "0c60cda608cc.json"
+  },
+  "Wanjiku's spreadsheet has many small boxes — in your own words, what is a cell, and what do you write in it?": {
+    "audio": "0c4ab837ecbd.mp3",
+    "alignment": "0c4ab837ecbd.json"
+  },
+  "A cell is one small box in the table, where a row and a column meet. I write one thing in each cell, for example a date or an amount like 200.": {
+    "audio": "ca80be9b6158.mp3",
+    "alignment": "ca80be9b6158.json"
+  },
+  "A customer buys onions from Wanjiku and pays with M-Pesa. In which column does she write \"M-Pesa\"?": {
+    "audio": "6613ae3447bd.mp3",
+    "alignment": "6613ae3447bd.json"
+  },
+  "The Paid by column shows how the customer paid, so Wanjiku writes M-Pesa or cash there. The Amount column is only for the number of shillings.": {
+    "audio": "d2a6dadc9321.mp3",
+    "alignment": "d2a6dadc9321.json"
+  },
+  "Wanjiku writes three sales in the Amount (KSh) column: 150, 200 and 100. What total for the day will her sheet show?": {
+    "audio": "1d8c4dc2166e.mp3",
+    "alignment": "1d8c4dc2166e.json"
+  },
+  "150 plus 200 plus 100 makes 450 shillings. The sheet adds every number in the Amount column, so no sale is forgotten.": {
+    "audio": "cbff1f4e5f70.mp3",
+    "alignment": "cbff1f4e5f70.json"
+  },
+  "Think about your own stall: which columns will you make in your sales sheet, and what will you write in the row for your first sale?": {
+    "audio": "6cc2d155e107.mp3",
+    "alignment": "6cc2d155e107.json"
+  },
+  "I sell mangoes, so I will make four columns: Date, Item, Amount (KSh) and Paid by. My first sale goes in row 2: 5 mangoes, 100 KSh, paid by M-Pesa. Then I check the amount with my M-Pesa SMS.": {
+    "audio": "ea9806d19785.mp3",
+    "alignment": "ea9806d19785.json"
+  },
+  "Well done! You helped Wanjiku put all her sales in one place. You made headings for Date, Item, Amount and Paid by, and you wrote one sale in each row. Now the phone can add your numbers, so you always know your total for the day. You can do this at your own stall too!": {
+    "audio": "bdf7d265eccb.mp3",
+    "alignment": "bdf7d265eccb.json"
+  },
+  "Well done! You helped Wanjiku put all her sales in one place. You learned about rows, columns and cells, you made headings, and you typed one sale in one row. Now you can check M-Pesa amounts with the SMS and let the phone add your total. Great work, you are ready to start your own sales sheet!": {
+    "audio": "c77a732870f8.mp3",
+    "alignment": "c77a732870f8.json"
+  },
+  "Do you want to learn more? Here are some videos and things to read after the lesson. You need the internet to open them.": {
+    "audio": "c74bfbcc3453.mp3",
+    "alignment": "c74bfbcc3453.json"
+  },
+  "Well done, you helped Wanjiku keep her sales in one place! Now let us play a fast quiz game, so get ready and choose your answers quickly.": {
+    "audio": "3921218b1d34.mp3",
+    "alignment": "3921218b1d34.json"
+  }
+}

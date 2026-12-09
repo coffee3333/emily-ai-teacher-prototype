@@ -1,0 +1,73 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Lokale Secrets (Anthropic-Keys der Capstone-Gruppe, Supabase-Keys). Nie committen.
+# supabase/functions/.env laedt die Supabase CLI fuer lokal laufende Edge Functions,
+# genau dort landen persoenliche Keys. Zusaetzlich prueft die CI jede Datei
+# (tools/ci/check-secrets.mjs).
+.env
+.env.*
+!.env.local.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Supabase CLI temp
+supabase/.temp
+
+# Office-Sperr-/Tempdateien
+.~lock.*#
+*.tmp
+*.stackdump
+
+# Nebenprodukt von 'deno check' beim Pruefen der Edge Functions.
+# Deno ist hier kein Build-Werkzeug (Deploy laeuft ueber Supabase), ein
+# ungepflegter Lockfile waere nur Rauschen.
+deno.lock
+
+# Python-Bytecode (tools/)
+__pycache__/
+tools/programming-course/build/
+
+# Erzeugt von tools/dev/export-course-content.mjs, rund 35 MB.
+# Gehoert nicht ins Repository: bei jedem Export neu geschrieben, und der
+# Inhalt steht ohnehin in der Produktionsdatenbank. Siehe docs/DEV_SETUP.md.
+supabase/seed/course-content.sql
+
+# Zugangsdaten eines Branches (npx supabase branches get <name> -o env)
+*.env
+!.env.local.example
+
+# Supabase CLI local function env (holds secrets)
+supabase/functions/.env
+
+# Local voice (Kokoro): model files and Python env, never committed
+tools/voice/models/
+tools/voice/.venv/
+design/voices/*.wav
+
+# Emily backend (PROTOTYPE Team 2)
+backend/.venv
+backend/var
+backend/*.egg-info
+backend/**/__pycache__
+backend/.pytest_cache

@@ -1,0 +1,744 @@
+{
+  "module": "vibe-m1",
+  "key": "vibe-m1l1",
+  "title": "Vibe coding: build your first web page with AI",
+  "unit": "PILOT-02",
+  "minutes": 40,
+  "summary": "Learn how to build a real one-page business website by describing what you want in plain words. Write a structured prompt, catch AI mistakes, improve the result step by step, and check every detail before sharing.",
+  "level": "Beginners who can use a computer and a browser. No coding knowledge needed.",
+  "goal": "By the end of this lesson, you can write a structured four-part prompt, fix AI errors with specific follow-ups, and run a final safety check before sharing a page.",
+  "beats": [
+    {
+      "title": "Amina needs a website",
+      "body": "*Amina sells mandazi and chapati at a stall in Kakamega. Many customers ask: \"Do you deliver? What do you cost? When are you open?\" She has no money to pay a web developer.*\n\nToday you learn **vibe coding**: you **describe** what you want in plain words, and an **AI assistant writes the code** for you.\n\n**Your task:** by the end of this lesson, write the instructions for a one-page website for a small business.",
+      "say": "Hi, I am Emily! Meet Amina. She sells fresh mandazi and chapati at her stall in Kakamega. Customers keep asking the same questions: do you deliver, what do you cost, and when are you open? A simple web page would answer all of that, even without hiring a developer. Today you learn vibe coding: you describe what you want in plain words, and an AI assistant builds the page for you.",
+      "cues": [
+        {
+          "at": "Meet Amina",
+          "show": {
+            "type": "image",
+            "title": "Amina's stall",
+            "text": "Mandazi and chapati · Kakamega",
+            "icon": "store"
+          }
+        },
+        {
+          "at": "the same questions",
+          "show": {
+            "type": "point",
+            "title": "Customers ask",
+            "text": "Do you deliver? · What do you cost? · When are you open?",
+            "icon": "message-circle-question"
+          }
+        },
+        {
+          "at": "vibe coding",
+          "show": {
+            "type": "highlight",
+            "title": "Vibe coding",
+            "text": "You describe. The AI writes the code.",
+            "icon": "sparkles"
+          }
+        }
+      ],
+      "moods": [
+        {
+          "at": "Hi, I am Emily!",
+          "mood": "Happy",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "title": "How vibe coding works",
+      "body": "Vibe coding is a loop of four steps:\n\n1. **Describe** what you want, in plain words.\n2. **Generate**: the AI writes the code.\n3. **Look**: open the result and check it.\n4. **Improve**: tell the AI what to change.\n\nThen you go round again. **You are the director, the AI is the builder.** You do not need to know code to start, but **you are responsible** for checking what the AI made.",
+      "say": "Vibe coding works in four clear steps. First, describe what you want in plain words. Next, generate: the AI writes the code for you. Then, look: open the result in your browser and inspect it. Finally, improve it by telling the AI what to change, and go round again. Think of it this way: you are the director, the AI is the builder, so you guide and check every result.",
+      "cues": [
+        {
+          "at": "First, describe",
+          "show": {
+            "type": "point",
+            "n": 1,
+            "title": "Describe",
+            "text": "Say what you want in plain words",
+            "icon": "pencil"
+          }
+        },
+        {
+          "at": "Next, generate",
+          "show": {
+            "type": "point",
+            "n": 2,
+            "title": "Generate",
+            "text": "The AI writes the code",
+            "icon": "bot"
+          }
+        },
+        {
+          "at": "Then, look",
+          "show": {
+            "type": "point",
+            "n": 3,
+            "title": "Look",
+            "text": "Open the result and check it",
+            "icon": "eye"
+          }
+        },
+        {
+          "at": "Finally, improve",
+          "show": {
+            "type": "point",
+            "n": 4,
+            "title": "Improve",
+            "text": "Tell the AI what to change",
+            "icon": "refresh-cw"
+          }
+        },
+        {
+          "at": "you are the director",
+          "show": {
+            "type": "highlight",
+            "title": "Director, not typist",
+            "text": "You decide and you check. The AI builds.",
+            "icon": "clapperboard"
+          }
+        }
+      ],
+      "moods": [
+        {
+          "at": "you are the director",
+          "mood": "Idea",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "title": "A good prompt has four parts",
+      "body": "The message you give the AI is called a **prompt**. A vague prompt gets a vague result.\n\n> **Weak:** \"Make me a website for my food.\"\n\nA good prompt has **four parts**:\n\n1. **What**: what should the AI make? (\"a one-page website\")\n2. **For whom**: who will use it? (\"customers in Kakamega, mostly on their phones\")\n3. **Content**: what must be on it? (business name, products and prices, opening hours, **how to order**)\n4. **Look**: how should it look? (colours, simple, easy to read on a phone)",
+      "say": "The instruction you give the AI is called a prompt. If you just say make me a website for my food, that is too vague and the AI has to guess everything. Instead, include four clear parts: first, what you want built; second, for whom it is made; third, the content like prices and how to order; and fourth, how it should look on a phone.",
+      "cues": [
+        {
+          "at": "make me a website for my food",
+          "show": {
+            "type": "compare",
+            "title": "Weak prompt",
+            "text": "\"Make me a website for my food.\"",
+            "tone": "bad",
+            "icon": "thumbs-down"
+          }
+        },
+        {
+          "at": "what you want built",
+          "show": {
+            "type": "point",
+            "n": 1,
+            "title": "What",
+            "text": "A one-page website",
+            "icon": "file"
+          }
+        },
+        {
+          "at": "for whom",
+          "show": {
+            "type": "point",
+            "n": 2,
+            "title": "For whom",
+            "text": "Customers in Kakamega, mostly on phones",
+            "icon": "users"
+          }
+        },
+        {
+          "at": "the content",
+          "show": {
+            "type": "point",
+            "n": 3,
+            "title": "Content",
+            "text": "Name · products and prices · hours · how to order",
+            "icon": "list"
+          }
+        },
+        {
+          "at": "how it should look",
+          "show": {
+            "type": "point",
+            "n": 4,
+            "title": "Look",
+            "text": "Warm colours · simple · easy to read on a phone",
+            "icon": "palette"
+          }
+        }
+      ],
+      "moods": [
+        {
+          "at": "Instead, include four clear parts",
+          "mood": "Idea",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "title": "Amina's prompt and the first result",
+      "body": "Amina writes:\n\n> Make a **one-page website** for my food stall \"Amina's Mandazi\" in Kakamega. It is for **customers who use their phones**. Show: mandazi KSh 20, chapati KSh 30, open Monday to Saturday 6 am to 2 pm, and a big button to **order on WhatsApp: 0700 000 000**. Use **warm orange and white colours** and big, easy text.\n\nThe AI answers with code. She opens it in her browser. It looks good, but she finds **two mistakes**: the chapati price says **KSh 50**, and the WhatsApp button is **missing**.",
+      "say": "Look at Amina's prompt. She describes a one-page website for her stall, made for customers on their phones, with her prices, opening hours, and a WhatsApp order button in warm orange and white. The AI writes the code and she opens it in her browser. It looks great at first, until she checks: the chapati price says fifty shillings instead of thirty, and the WhatsApp button is missing. Always remember, the AI can sound sure even when it gets facts wrong.",
+      "cues": [
+        {
+          "at": "Look at Amina's prompt",
+          "show": {
+            "type": "example",
+            "title": "Amina's prompt",
+            "text": "Make a one-page website for my food stall \"Amina's Mandazi\" in Kakamega …",
+            "icon": "message-square"
+          }
+        },
+        {
+          "at": "opens it in her browser",
+          "show": {
+            "type": "image",
+            "title": "First result",
+            "text": "A one-page site in orange and white",
+            "icon": "monitor-smartphone"
+          }
+        },
+        {
+          "at": "the chapati price says fifty shillings",
+          "show": {
+            "type": "highlight",
+            "title": "Mistake 1",
+            "text": "Chapati KSh 50, should be KSh 30",
+            "tone": "bad",
+            "icon": "circle-alert"
+          }
+        },
+        {
+          "at": "the WhatsApp button is missing",
+          "show": {
+            "type": "highlight",
+            "title": "Mistake 2",
+            "text": "No WhatsApp order button",
+            "tone": "bad",
+            "icon": "circle-alert"
+          }
+        }
+      ],
+      "moods": [
+        {
+          "at": "the chapati price says fifty shillings",
+          "mood": "Curious",
+          "ms": 850
+        }
+      ]
+    },
+    {
+      "title": "Improve it step by step",
+      "body": "Now Amina **improves** the page. Good follow-up messages are:\n\n- **One change at a time.** Then check it.\n- **Specific:** say what is wrong **and** what you want instead.\n\n> **Weak:** \"Fix the mistakes.\"\n>\n> **Good:** \"The chapati price is wrong. Change it from KSh 50 to **KSh 30**.\"\n>\n> **Good:** \"Add a big **green** button under the prices that says **Order on WhatsApp** and opens a chat with 0700 000 000.\"\n\nWhen a version works, **keep a copy** before you change more.",
+      "say": "To improve the page, follow two simple habits. Make one change at a time, and check the result right away. Always be specific about what is wrong and what you want instead. Just saying fix the mistakes is too vague — instead, say the chapati price is wrong, change it from fifty to thirty shillings, then add the WhatsApp order button. And whenever a version works, keep a copy before you change anything else.",
+      "cues": [
+        {
+          "at": "one change at a time",
+          "show": {
+            "type": "point",
+            "n": 1,
+            "title": "One change at a time",
+            "text": "Change, then check",
+            "icon": "list-checks"
+          }
+        },
+        {
+          "at": "be specific",
+          "show": {
+            "type": "point",
+            "n": 2,
+            "title": "Be specific",
+            "text": "What is wrong + what you want instead",
+            "icon": "target"
+          }
+        },
+        {
+          "at": "fix the mistakes is too vague",
+          "show": {
+            "type": "compare",
+            "title": "Weak follow-up",
+            "text": "\"Fix the mistakes.\"",
+            "tone": "bad",
+            "icon": "thumbs-down"
+          }
+        },
+        {
+          "at": "change it from fifty to thirty shillings",
+          "show": {
+            "type": "compare",
+            "title": "Good follow-up",
+            "text": "\"The chapati price is wrong. Change it from KSh 50 to KSh 30.\"",
+            "tone": "good",
+            "icon": "thumbs-up"
+          }
+        },
+        {
+          "at": "keep a copy",
+          "show": {
+            "type": "highlight",
+            "title": "Save what works",
+            "text": "Keep a copy before you change more",
+            "icon": "save"
+          }
+        }
+      ],
+      "moods": [
+        {
+          "at": "keep a copy",
+          "mood": "Confident",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "title": "Check before you share",
+      "body": "Before Amina sends the link to her customers, she checks **four things**:\n\n1. **Facts:** are all prices, hours and the phone number right?\n2. **Phone:** does it look good and work on a phone?\n3. **The button:** does the WhatsApp button really open a chat?\n4. **Privacy:** is there nothing on it that should stay private, like a home address or an ID number?\n\nThe AI does not know Amina's business. **Only she can check the facts.**",
+      "say": "Before Amina shares the link with customers, she runs one final check. First, facts: are all prices, hours, and phone numbers right? Second, phone: does the page read easily on a small screen? Third, the button: does WhatsApp really open a chat? And fourth, privacy: is anything sensitive like a home address or ID number hidden? Only she knows her real business, so she is always the final check.",
+      "cues": [
+        {
+          "at": "facts:",
+          "show": {
+            "type": "point",
+            "n": 1,
+            "title": "Facts",
+            "text": "Prices · hours · phone number",
+            "icon": "badge-check"
+          }
+        },
+        {
+          "at": "phone:",
+          "show": {
+            "type": "point",
+            "n": 2,
+            "title": "Phone",
+            "text": "Looks good on a small screen",
+            "icon": "smartphone"
+          }
+        },
+        {
+          "at": "the button:",
+          "show": {
+            "type": "point",
+            "n": 3,
+            "title": "The button",
+            "text": "Really opens a WhatsApp chat",
+            "icon": "mouse-pointer-click"
+          }
+        },
+        {
+          "at": "privacy:",
+          "show": {
+            "type": "point",
+            "n": 4,
+            "title": "Privacy",
+            "text": "No home address, no ID number",
+            "icon": "shield"
+          }
+        },
+        {
+          "at": "the final check",
+          "show": {
+            "type": "highlight",
+            "title": "You check the facts",
+            "text": "The AI does not know your business",
+            "icon": "user-check"
+          }
+        }
+      ],
+      "moods": [
+        {
+          "at": "so she is always the final check",
+          "mood": "Confident",
+          "ms": 900
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is vibe coding, in one sentence?",
+      "back": "You describe what you want in plain words, and an AI writes the code for you.",
+      "keywords": [
+        "describe",
+        "AI",
+        "code"
+      ],
+      "afterBeat": 0
+    },
+    {
+      "front": "What is the right order of the vibe coding loop?",
+      "options": [
+        "Describe, generate, look, improve",
+        "Code, publish, ignore, repeat",
+        "Generate, delete, guess, share",
+        "Look, pay, wait, describe"
+      ],
+      "correct": 0,
+      "back": "Describe what you want, let the AI generate code, look at the result, and improve it step by step.",
+      "afterBeat": 1
+    },
+    {
+      "front": "True or false: in vibe coding, the AI is responsible for checking your website facts.",
+      "options": [
+        "No — I am responsible as the director",
+        "Yes — the AI always checks my facts"
+      ],
+      "correct": 0,
+      "back": "You are the director and you check what the AI builds. The AI is only the builder.",
+      "afterBeat": 1
+    },
+    {
+      "front": "What are the four parts of a good prompt?",
+      "back": "What, for whom, content, and look.",
+      "keywords": [
+        "what|make|build|website|page",
+        "for whom|whom|who|customer|audience|people|user",
+        "content|price|info|details|hours|text|menu|contact",
+        "look|colour|color|design|style|readable|easy to read"
+      ],
+      "afterBeat": 2,
+      "keywordsAll": true
+    },
+    {
+      "front": "Why is \"Make me a website for my food\" a weak prompt?",
+      "options": [
+        "It is too vague, so the AI has to guess who it is for and what to show",
+        "It is too long for the AI to read",
+        "AI websites cannot show food prices"
+      ],
+      "correct": 0,
+      "back": "It is too vague. Without what, for whom, content and look, the AI has to guess everything.",
+      "afterBeat": 2
+    },
+    {
+      "front": "Amina's first web page looked clean and colourful. Should she share it right away without checking?",
+      "options": [
+        "No — a nice-looking page can still have wrong prices or missing buttons",
+        "Yes — if it looks good, the AI got everything right"
+      ],
+      "correct": 0,
+      "back": "No. Her first page looked good, yet the chapati price was wrong and the WhatsApp button was missing.",
+      "afterBeat": 3
+    },
+    {
+      "front": "What makes a good follow-up message to the AI?",
+      "back": "One change at a time, and specific: say what is wrong and what you want instead.",
+      "keywords": [
+        "one change",
+        "specific",
+        "instead"
+      ],
+      "afterBeat": 4
+    },
+    {
+      "front": "Name two things to check before you share your page.",
+      "back": "Any two of: the facts, how it looks on a phone, that the button works, and that nothing private is on it.",
+      "keywords": [
+        "facts",
+        "phone",
+        "private"
+      ],
+      "afterBeat": 5
+    }
+  ],
+  "practice": [
+    {
+      "id": "c1",
+      "kind": "task",
+      "title": "Finish the prompt",
+      "prompt": "Joseph repairs phones in Thika. His prompt is missing two of the four parts. Complete it.",
+      "caseText": "Joseph's Phone Repair, Thika. Screen repair from KSh 1,500, battery change KSh 800. Open every day 8 am to 7 pm. Customers call or WhatsApp 0711 000 000.",
+      "starter": "Make a one-page website for \"Joseph's Phone Repair\" in Thika. Show: screen repair from KSh 1,500, battery change KSh 800, open every day 8 am to 7 pm.",
+      "options": [],
+      "correctOption": null,
+      "checklist": [
+        {
+          "id": "p1",
+          "text": "Says who the page is for (for example customers in Thika who use their phones).",
+          "skill": 1,
+          "hints": [
+            "Which of the four parts is about people?",
+            "Who will open this page, and on what device?"
+          ],
+          "workedStep": "Add: \"It is for customers in Thika who will open it on their phones.\""
+        },
+        {
+          "id": "p2",
+          "text": "Says how customers can contact or order (call or WhatsApp with the number).",
+          "skill": 1,
+          "hints": [
+            "Look at the content part again. What must a customer be able to do?",
+            "How does a customer reach Joseph? The number is in the case."
+          ],
+          "workedStep": "Add: \"Add a big button to call or WhatsApp 0711 000 000.\""
+        },
+        {
+          "id": "p3",
+          "text": "Describes the look (colours, simple, easy to read on a phone).",
+          "skill": 1,
+          "hints": [
+            "One of the four parts is about how the page looks.",
+            "Name colours and say it must be easy to read on a phone."
+          ],
+          "workedStep": "Add: \"Use blue and white, with big text that is easy to read on a phone.\""
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "kind": "spot_mistake",
+      "title": "Fix the follow-up",
+      "prompt": "Amina's page shows the wrong opening hours. Her follow-up message is weak. Write a better one.",
+      "caseText": "The page says \"Open Monday to Friday, 8 am to 5 pm\". The real hours are Monday to Saturday, 6 am to 2 pm. Amina writes to the AI: \"The hours are bad, fix it.\"",
+      "starter": "",
+      "options": [],
+      "correctOption": null,
+      "checklist": [
+        {
+          "id": "p1",
+          "text": "Names what is wrong (the opening hours).",
+          "skill": 2,
+          "hints": [
+            "Which part of the page is wrong?",
+            "Start with: \"The opening hours are wrong…\""
+          ],
+          "workedStep": "\"The opening hours on the page are wrong.\""
+        },
+        {
+          "id": "p2",
+          "text": "Gives the correct hours (Monday to Saturday, 6 am to 2 pm).",
+          "skill": 2,
+          "hints": [
+            "The AI cannot know the real hours. Who has to tell it?",
+            "Write the real days and times from the case."
+          ],
+          "workedStep": "\"Change them to Monday to Saturday, 6 am to 2 pm.\""
+        },
+        {
+          "id": "p3",
+          "text": "Asks for only this one change.",
+          "skill": 2,
+          "hints": [
+            "How many things should one follow-up change?",
+            "Leave everything else as it is."
+          ],
+          "workedStep": "\"Do not change anything else.\""
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "kind": "explain",
+      "title": "Explain it",
+      "prompt": "Why must you check a page the AI made before you share it? Answer in one or two sentences.",
+      "caseText": "",
+      "starter": "",
+      "options": [],
+      "correctOption": null,
+      "checklist": [
+        {
+          "id": "p1",
+          "text": "Says the AI can make mistakes (and sounds sure even when it is wrong).",
+          "skill": 3,
+          "hints": [
+            "Think of Amina's first result.",
+            "What went wrong with the chapati price?"
+          ],
+          "workedStep": "\"The AI can be wrong, even when it sounds sure.\""
+        },
+        {
+          "id": "p2",
+          "text": "Says the AI does not know your business facts, so you have to check them.",
+          "skill": 3,
+          "hints": [
+            "Who knows the real prices and hours?",
+            "Can the AI know the facts of your business?"
+          ],
+          "workedStep": "\"Only I know my prices and hours, so I check the facts.\""
+        },
+        {
+          "id": "p3",
+          "text": "Mentions what can go wrong for customers or the business (wrong price, a button that does not work, private data).",
+          "skill": 4,
+          "hints": [
+            "What happens if a customer sees a wrong price?",
+            "Think of the four things Amina checks."
+          ],
+          "workedStep": "\"Otherwise customers see wrong prices or a button that does not work.\""
+        }
+      ]
+    }
+  ],
+  "finalPool": [
+    {
+      "id": "x1",
+      "kind": "task",
+      "title": "Write the whole prompt",
+      "prompt": "Write a complete prompt for this business. Use all four parts.",
+      "caseText": "Grace runs a hair salon in Nairobi (Kibera). Braids from KSh 600, washing KSh 200. Open Tuesday to Sunday 9 am to 6 pm. Bookings on WhatsApp 0722 000 000.",
+      "starter": "",
+      "options": [],
+      "correctOption": null,
+      "checklist": [
+        {
+          "id": "p1",
+          "text": "Says what (a one-page website) and for whom (customers, on phones).",
+          "skill": 1,
+          "hints": [],
+          "workedStep": ""
+        },
+        {
+          "id": "p2",
+          "text": "Lists the content: name, prices, hours and how to book (WhatsApp number).",
+          "skill": 1,
+          "hints": [],
+          "workedStep": ""
+        },
+        {
+          "id": "p3",
+          "text": "Describes the look (colours, simple, easy to read on a phone).",
+          "skill": 1,
+          "hints": [],
+          "workedStep": ""
+        }
+      ]
+    },
+    {
+      "id": "x2",
+      "kind": "spot_mistake",
+      "title": "Improve the result",
+      "prompt": "Write one good follow-up message to the AI.",
+      "caseText": "Peter's water delivery page in Kisumu says \"20 litres KSh 150\". The real price is KSh 100. Everything else is correct.",
+      "starter": "",
+      "options": [],
+      "correctOption": null,
+      "checklist": [
+        {
+          "id": "p1",
+          "text": "Names what is wrong (the price of 20 litres).",
+          "skill": 2,
+          "hints": [],
+          "workedStep": ""
+        },
+        {
+          "id": "p2",
+          "text": "Gives the correct value (KSh 100).",
+          "skill": 2,
+          "hints": [],
+          "workedStep": ""
+        },
+        {
+          "id": "p3",
+          "text": "Asks for only this one change.",
+          "skill": 2,
+          "hints": [],
+          "workedStep": ""
+        }
+      ]
+    },
+    {
+      "id": "x3",
+      "kind": "decide_why",
+      "title": "Ready to share?",
+      "prompt": "Choose what Mary should do, and explain why.",
+      "caseText": "Mary's tailoring page looks great on her laptop. It shows her home address and her ID number at the bottom. She has not opened it on a phone yet.",
+      "starter": "",
+      "options": [
+        "Remove the address and ID number, check it on a phone, then share",
+        "Share it now, it looks great",
+        "Ask the AI if the page is correct and share it"
+      ],
+      "correctOption": 0,
+      "checklist": [
+        {
+          "id": "p1",
+          "text": "Says the home address and ID number are private and must be removed.",
+          "skill": 4,
+          "hints": [],
+          "workedStep": ""
+        },
+        {
+          "id": "p2",
+          "text": "Says she must check it on a phone first, because customers use phones.",
+          "skill": 4,
+          "hints": [],
+          "workedStep": ""
+        },
+        {
+          "id": "p3",
+          "text": "Says she, not the AI, is responsible for checking.",
+          "skill": 3,
+          "hints": [],
+          "workedStep": ""
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does the AI do in vibe coding?",
+      "opts": [
+        "It writes the code from your description",
+        "It decides what your business needs",
+        "It checks your prices for you",
+        "It sends the page to your customers"
+      ],
+      "a": 0,
+      "fb": "You describe what you want, the AI writes the code. You decide and you check."
+    },
+    {
+      "q": "Which prompt is the best?",
+      "opts": [
+        "A one-page website for my salon, for customers on phones, with prices, hours and a WhatsApp button, in purple and white",
+        "Make a nice website",
+        "Website for salon please",
+        "Make the best website in the world"
+      ],
+      "a": 0,
+      "fb": "It has all four parts: what, for whom, content and look. The others make the AI guess."
+    },
+    {
+      "q": "The AI page shows a wrong price. What is the best next message?",
+      "opts": [
+        "The chapati price is wrong. Change it from KSh 50 to KSh 30.",
+        "Fix it.",
+        "Make the whole page again.",
+        "Prices are bad, change everything."
+      ],
+      "a": 0,
+      "fb": "Say what is wrong and what you want instead, one change at a time."
+    },
+    {
+      "q": "What should NOT be on a public business page?",
+      "opts": [
+        "Your ID number and home address",
+        "Your prices",
+        "Your opening hours",
+        "A WhatsApp button for orders"
+      ],
+      "a": 0,
+      "fb": "Private data like an ID number or home address stays private. Prices, hours and how to order help customers."
+    }
+  ],
+  "badge": {
+    "title": "Mission complete: you can direct an AI builder",
+    "say": "Well done! You know the vibe coding loop: describe, generate, look and improve. You can write a prompt with four parts: what, for whom, content and look. You improve a result with clear, specific messages. And you check the facts before you share. In the next lesson, you will build your own page."
+  },
+  "takeaways": [
+    "Vibe coding means you describe what you want in plain words and an AI writes the code; you direct and you check.",
+    "A good prompt has four parts: what, for whom, content and look.",
+    "Improve a result one change at a time, and say what is wrong and what you want instead.",
+    "The AI can be wrong and does not know your business, so you check the facts yourself.",
+    "Before you share a page, check it on a phone and remove anything private."
+  ],
+  "misconceptions": [
+    "The AI knows what I want. It only knows what you write; a vague prompt gets a vague result.",
+    "If the page looks good, it is correct. It can look good and still show wrong prices or a broken button.",
+    "\"Fix it\" is enough. Say exactly what is wrong and what you want instead.",
+    "Vibe coding means I never have to look at the result. You are responsible for checking every version.",
+    "It is fine to put my ID number on the page so customers trust me. Private data stays private."
+  ],
+  "quizIntro": "Now it is your turn! Answer these four quick questions to check what you have learned.",
+  "finalIntro": "Now the final exam. It has four questions: you choose answers, and you write your own. Work on your own, without hints. When you send it, I read every answer and tell you how you did."
+}

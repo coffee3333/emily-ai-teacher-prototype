@@ -1,0 +1,58 @@
+{
+ "Nice work! You spotted the key idea right away.": {
+  "audio": "60346851b401.mp3",
+  "alignment": "60346851b401.json"
+ },
+ "Spot on! That covers the important part clearly.": {
+  "audio": "131f8a8584df.mp3",
+  "alignment": "131f8a8584df.json"
+ },
+ "Good start. Compare your answer with the key word below.": {
+  "audio": "620f925326cf.mp3",
+  "alignment": "620f925326cf.json"
+ },
+ "You are close. Check the key word we highlighted.": {
+  "audio": "b537ca15ecc8.mp3",
+  "alignment": "b537ca15ecc8.json"
+ },
+ "Awesome! That one really stuck with you.": {
+  "audio": "4ca00bec365a.mp3",
+  "alignment": "4ca00bec365a.json"
+ },
+ "Great job! You have a solid handle on this.": {
+  "audio": "f65efb93aaf0.mp3",
+  "alignment": "f65efb93aaf0.json"
+ },
+ "Almost there! A quick glance will lock it in.": {
+  "audio": "ee44e26caace.mp3",
+  "alignment": "ee44e26caace.json"
+ },
+ "So close! You already have most of it.": {
+  "audio": "51a725cf3e5d.mp3",
+  "alignment": "51a725cf3e5d.json"
+ },
+ "No worries at all. We will bring this one back later.": {
+  "audio": "665d047e7bea.mp3",
+  "alignment": "665d047e7bea.json"
+ },
+ "That is totally fine. Let us practice this again soon.": {
+  "audio": "0733efce3837.mp3",
+  "alignment": "0733efce3837.json"
+ },
+ "Well done! You passed the quiz and mastered this lesson.": {
+  "audio": "f677856986db.mp3",
+  "alignment": "f677856986db.json"
+ },
+ "Fantastic work! You really know your stuff now.": {
+  "audio": "deb4064582ff.mp3",
+  "alignment": "deb4064582ff.json"
+ },
+ "Not quite yet. Read the hints and try once more.": {
+  "audio": "7f225ec32c02.mp3",
+  "alignment": "7f225ec32c02.json"
+ },
+ "Good effort! Check the feedback and give it another try.": {
+  "audio": "6beaa2d10222.mp3",
+  "alignment": "6beaa2d10222.json"
+ }
+}

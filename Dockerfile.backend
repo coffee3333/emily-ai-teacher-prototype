@@ -1,0 +1,35 @@
+# syntax=docker/dockerfile:1
+# Emily backend (FastAPI): lessons, the lesson builder, Emily's voice (Kokoro) and speech-to-text (Whisper).
+# Build from the Prototype root (Kokoro's models live in tools/voice/models):
+#   docker buildx build --platform linux/amd64 -f Dockerfile.backend -t coffee3333/emily-backend:<tag> .
+# No secrets in the image: ANTHROPIC_API_KEY and EMILY_ACCESS_CODE come from the k8s secret emily-backend-env.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    EMILY_HOST=0.0.0.0 \
+    EMILY_PORT=8890
+
+WORKDIR /app/backend
+
+# Dependencies first (pinned in pyproject.toml), so code changes don't reinstall them.
+COPY backend/pyproject.toml ./pyproject.toml
+RUN python -c "import tomllib; print('\n'.join(tomllib.load(open('pyproject.toml','rb'))['project']['dependencies']))" \
+      > /tmp/requirements.txt && pip install -r /tmp/requirements.txt && rm /tmp/requirements.txt
+
+COPY tools/voice/models /app/tools/voice/models
+COPY backend/alembic.ini ./alembic.ini
+COPY backend/migrations ./migrations
+COPY backend/app ./app
+# Only the pilot lesson and Emily's reactions ship with the image; lessons made on the site live in the volume.
+COPY backend/data/lessons ./data/lessons
+COPY backend/data/audio/vibe-m1l1 ./data/audio/vibe-m1l1
+COPY backend/data/audio/reactions ./data/audio/reactions
+COPY backend/docker-start.sh /app/docker-start.sh
+
+RUN useradd --create-home --uid 10001 emily && mkdir -p /data && chown -R emily /data /app/backend
+USER emily
+
+EXPOSE 8890
+CMD ["sh", "/app/docker-start.sh"]

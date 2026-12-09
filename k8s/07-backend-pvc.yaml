@@ -1,0 +1,13 @@
+# Emily backend data: SQLite (lessons, builder chats), recordings of lessons made on the site,
+# and the Whisper model (downloaded once on first start).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: emily-backend-data
+  namespace: emily
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 5Gi

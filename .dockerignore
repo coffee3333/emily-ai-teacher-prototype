@@ -1,0 +1,23 @@
+node_modules
+dist
+.git
+.github
+*.log
+.env
+.env.local
+k8s
+tools/voice/.venv
+tools/voice/__pycache__
+backend/.venv
+backend/var
+# Never bake secrets or local data into an image.
+**/.env
+**/.env.*
+!.env.local.example
+backend/tests
+backend/*.egg-info
+**/__pycache__
+# Only the pilot lesson's recordings (and Emily's reactions) go into the backend image.
+backend/data/audio/*
+!backend/data/audio/vibe-m1l1
+!backend/data/audio/reactions

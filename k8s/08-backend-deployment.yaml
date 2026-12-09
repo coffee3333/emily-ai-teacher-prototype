@@ -1,0 +1,75 @@
+# Emily backend (FastAPI). Secrets (ANTHROPIC_API_KEY, EMILY_ACCESS_CODE) come from the secret
+# emily-backend-env, which the owner creates by hand; without it the app stays locked.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emily-backend
+  namespace: emily
+  labels:
+    app: emily-backend
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate  # one SQLite file on one volume
+  selector:
+    matchLabels:
+      app: emily-backend
+  template:
+    metadata:
+      labels:
+        app: emily-backend
+    spec:
+      securityContext:
+        fsGroup: 10001
+      containers:
+      - name: emily-backend
+        image: coffee3333/emily-backend:2026-12-09
+        imagePullPolicy: Always
+        ports:
+        - name: http
+          containerPort: 8890
+        env:
+        - name: EMILY_VAR_DIR
+          value: /data/var
+        - name: EMILY_AUDIO_DIR
+          value: /data/audio
+        - name: HF_HOME
+          value: /data/hf
+        - name: EMILY_CORS_ORIGINS
+          value: '["https://emily.atai.site"]'
+        envFrom:
+        - secretRef:
+            name: emily-backend-env
+            optional: true
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "250m"
+          limits:
+            memory: "3Gi"
+            cpu: "4000m"
+        startupProbe:
+          httpGet:
+            path: /api/v1/health
+            port: 8890
+          periodSeconds: 5
+          failureThreshold: 60
+        readinessProbe:
+          httpGet:
+            path: /api/v1/health
+            port: 8890
+          periodSeconds: 10
+          timeoutSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /api/v1/health
+            port: 8890
+          periodSeconds: 30
+          timeoutSeconds: 5
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: emily-backend-data

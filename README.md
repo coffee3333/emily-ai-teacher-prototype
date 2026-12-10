@@ -1,60 +1,86 @@
 # Emily · AI Teacher
 
-Interactive Rive-animated AI tutor (`Eani`) with Kokoro-82M neural voice synthesis, voice-synced lesson slides, in-lesson flashcards (choice & open-answer), step-by-step practice checkpoints, paginated quiz, and rubric-checked final exercise (works standalone without an Anthropic API key).
+Prototype of an AI teacher for Liberating Education (DHBW Capstone Project 03, team Atai and Niki).
 
-## Local Development
+- **Lesson builder:** the teacher describes a lesson in a chat, by typing or by voice. Emily proposes the slides and makes them one by one; the teacher changes them by chat or inline. Emily can also add animations to slides, find resources (web search; every link is opened by the server first) and write a quiz game. "Done" publishes the lesson with Emily's recorded voice.
+- **Lesson player:** Emily reads each slide aloud (Rive avatar, lip-sync) and answers questions about the lesson by voice or text. Open written answers are checked against a checklist. The lesson ends with a "Learn more" card and a timed quiz game; learners need 60 % right answers to go on.
+- **Access code:** the app opens only with an access code, and every backend endpoint checks it (see below).
 
-```bash
-# Terminal 1 — Local Kokoro TTS voice server (http://127.0.0.1:8880)
-npm run voice
+Live: https://emily.atai.site (access code needed).
 
-# Terminal 2 — Vite web + API stand-in (http://localhost:5173)
-npm run dev
-```
+## Parts
+
+| Part | Where | What |
+|---|---|---|
+| Frontend | `src/` (React + Vite) | lesson list `/`, builder chat `/lessons/new` and `/chat/:id`, player `/learn/:id`, access page |
+| Backend | `backend/` (FastAPI, SQLite) | lessons, builder, tutor (Claude), voice (Kokoro-82M), speech-to-text (Whisper), access code. See `backend/README.md` |
+| Node server | `server/` | serves the built frontend in production, plus the older `/functions/v1/*` routes (also behind the access code) |
+| Deploy | `Dockerfile`, `Dockerfile.backend`, `k8s/` | images and Kubernetes manifests for emily.atai.site |
+
+## Run locally
+
+Needs Node 22 (`.nvmrc`) and Python 3.12.
+
+1. Voice models (not in git, ~120 MB): download both files from the
+   [kokoro-onnx release `model-files-v1.0`](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0)
+   into `tools/voice/models/`: `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin`.
+2. Backend secrets in `backend/.env` (git-ignored, never commit it):
+   ```
+   ANTHROPIC_API_KEY=...
+   EMILY_ACCESS_CODE=...
+   ```
+   Without `EMILY_ACCESS_CODE` the app stays locked for everyone (fail closed).
+3. Backend (port 8890):
+   ```bash
+   cd backend
+   python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+   .venv/bin/uvicorn app.main:app --port 8890
+   ```
+4. Frontend (port 5173; Vite forwards `/api` to the backend):
+   ```bash
+   npm install
+   npm run dev
+   ```
+5. Open http://localhost:5173 and enter the access code.
 
 ## Checks
 
 ```bash
-npm run build   # TypeScript + Vite production bundle -> dist/
-npm test        # Unit tests in tools/course-quality/
-npm run lint    # ESLint
+cd backend && .venv/bin/python -m pytest -q   # backend tests (no AI calls, no cost)
+npx tsc -b && npx eslint src                   # types and lint
+npm test                                       # frontend unit tests
+npm run build                                  # production bundle -> dist/
 ```
 
-## Docker / Docker Compose
+## Access code
 
-```bash
-docker compose up --build
-```
+- One code (`EMILY_ACCESS_CODE`) opens the app. The backend checks it and sets a signed, `HttpOnly`, `SameSite=Strict` session cookie. A cookie and not a header, because the browser loads voice files by URL.
+- The cookie ends when the browser closes; the server also caps it at 24 hours. Changing the code locks everyone out.
+- Every request needs the cookie except `/api/v1/auth/*` and `/api/v1/health`. At most 5 wrong codes per 5 minutes per address.
+- Code: `backend/app/core/access.py`, `backend/app/api/v1/auth.py`, the middleware in `backend/app/main.py`, `server/accessGuard.mjs`, `src/AccessGate.tsx`, `src/pages/AccessPage.tsx`.
 
-- `emily-web` (`Dockerfile`): builds `dist/` and runs `server/index.mjs` on port `8080` (serving static assets, `/healthz`, `/functions/v1/anthropic/*` fallback evaluator, and `/functions/v1/prof-voice`).
-- `emily-voice` (`Dockerfile.voice`): Python 3.11 + `kokoro-onnx` + bundled ONNX models (`tools/voice/models/`) on port `8880`.
+## Deploy (k3s + Traefik + cert-manager, emily.atai.site)
 
-## Kubernetes Deployment (`k3s` + Traefik + `cert-manager`)
+Namespace `emily`. The ingress sends `/api` to `emily-backend` and everything else to `emily-web`.
 
-Structured after `monitoring-homelab`:
-
-* **Namespace:** `emily`
-* **Public URL:** `https://emily.atai.site`
-* **Ingress Controller:** Traefik (`letsencrypt-prod`)
-
-Manifests in `k8s/`:
-* `00-namespace.yaml` — `emily` namespace
-* `01-configmap.yaml` — runtime config (`KOKORO_URL=http://emily-voice:8880`, `KOKORO_VOICE=af_heart`)
-* `02-voice-deployment.yaml` — `emily-voice` Kokoro TTS Deployment (`coffee3333/emily-voice:latest`)
-* `03-voice-service.yaml` — `emily-voice` ClusterIP service (`:8880`)
-* `04-web-deployment.yaml` — `emily-web` Deployment (`coffee3333/emily-web:latest`)
-* `05-web-service.yaml` — `emily-web` ClusterIP service (`:80` -> `8080`)
-* `06-ingress.yaml` — Traefik Ingress with Let's Encrypt TLS for `emily.atai.site`
-
-### Deploy commands
-
-1. Build & push `linux/amd64` images:
+1. The secret with the key and the code. Run it from `backend/`, so the values are read the same way the backend reads them:
    ```bash
-   docker buildx build --platform linux/amd64 -t coffee3333/emily-web:latest --push .
-   docker buildx build --platform linux/amd64 -t coffee3333/emily-voice:latest -f Dockerfile.voice --push .
+   kubectl -n emily create secret generic emily-backend-env --dry-run=client -o yaml \
+     --from-literal=ANTHROPIC_API_KEY="$(.venv/bin/python -c 'from app.core.config import Settings; print(Settings().anthropic_api_key.get_secret_value(), end="")')" \
+     --from-literal=EMILY_ACCESS_CODE="$(.venv/bin/python -c 'from app.core.config import Settings; print(Settings().access_secret, end="")')" \
+     | kubectl apply -f -
    ```
-2. Apply all manifests directly (like `monitoring-homelab`):
+   Do not use `--from-env-file`: it keeps quotes and comments from `.env`, and the key then fails.
+2. Build and push the images with a dated tag:
    ```bash
-   kubectl apply -f k8s/
-   kubectl get pods,svc,ingress -n emily
+   docker buildx build --platform linux/amd64 -f Dockerfile.backend -t coffee3333/emily-backend:<date> --push .
+   docker buildx build --platform linux/amd64 -t coffee3333/emily-web:<date> --push .
    ```
+3. Put the tag into `k8s/04-web-deployment.yaml` and `k8s/08-backend-deployment.yaml`, then:
+   ```bash
+   kubectl apply -f k8s/01-configmap.yaml -f k8s/04-web-deployment.yaml -f k8s/06-ingress.yaml \
+     -f k8s/07-backend-pvc.yaml -f k8s/08-backend-deployment.yaml -f k8s/09-backend-service.yaml
+   ```
+The backend volume `emily-backend-data` holds the SQLite database, the recordings of lessons made on the site and the Whisper model. The image ships only the pilot lesson.
+
+`emily-voice` (`Dockerfile.voice`, `k8s/02-03`) is the older standalone Kokoro server; the current app does not need it.

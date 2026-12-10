@@ -79,7 +79,12 @@ check: only encourage) -> `tutor` (one Claude call, structured output) -> `guard
 sentences / 500 chars, valid mood, fixed text on refusal) -> `save` (SQLite checkpoint per
 session). Emily remembers the last 12 messages of a session.
 
-## Not for the live site yet
+## Access code
 
-No access code and no rate limit. Before deploying: add both, and close the old open
-`/functions/v1/anthropic` proxy.
+`EMILY_ACCESS_CODE` in `.env` opens the app; without it everything stays locked. A middleware in
+`app/main.py` answers `401 locked` for every request without a valid session cookie, except
+`/api/v1/auth/*` and `/api/v1/health`. The old `/functions/v1/*` routes of the Node/Vite server ask
+`/api/v1/auth/status` before they run (`../server/accessGuard.mjs`). Wrong codes: at most 5 per 5 minutes
+per address. Tests unlock with the code `test-code` (`tests/conftest.py`).
+
+Still open: no per-user limit on AI calls; everyone with the code shares one budget.
